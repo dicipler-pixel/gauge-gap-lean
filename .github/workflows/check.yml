@@ -1,0 +1,45 @@
+name: Lean and Palomar comparison
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gauge-gap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: |
+          lake exe cache get
+      - name: Build
+        run: |
+          set +e
+          lake build 2>&1 | tee build.log
+          s=${PIPESTATUS[0]}
+          exit $s
+      - name: The committed manifest is the one Lake uses
+        run: git diff --exit-code -- lake-manifest.json
+      - name: No sorry outside the statement file
+        run: |
+          ! grep -rnE "\b(sorry|admit|native_decide|axiom)\b" --include=*.lean GaugeGap Solution.lean
+      - name: Compare Solution with Challenge
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bash scripts/compare.sh
