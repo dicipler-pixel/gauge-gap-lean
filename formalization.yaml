@@ -33,6 +33,15 @@ sources:
       multigraphs. It is recorded as adapting that theorem because the dependence on
       the least cycle weight already appears there. The proof in that paper's supplement has not been
       compared with the one here. This is an arXiv preprint in physics.gen-ph.
+  - title: "Complete Gauss Cutoffs and Certified Spectral Gaps for Finite SU(3) Lattice Gauge Hamiltonians"
+    authors: ["Ken Umeno"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.23313816"
+    relationship: "background"
+    note: >-
+      Version 1, 12 October 2026. Its abstract announces an exact weighted-cycle formula for the electric
+      gap of finite SU(3) lattice gauge Hamiltonians. It was found after the present proof was complete.
+      Only the abstract has been read, so its hypotheses and proof have not been compared with those here.
   - title: "The Jackknife Estimate of Variance"
     authors: ["B. Efron", "C. Stein"]
     type: "paper"

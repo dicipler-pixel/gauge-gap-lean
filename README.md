@@ -63,6 +63,10 @@ No representation theory is used: neither Peter–Weyl nor Casimir operators.
   The dependence on cycle weight is therefore not claimed as new here. The present statement concerns
   link resampling instead of the Laplacian, covers finite and disconnected groups, loops, multiple
   links and disconnected graphs, and is proved in Lean.
+- K. Umeno, *Complete Gauss Cutoffs and Certified Spectral Gaps for Finite SU(3) Lattice Gauge
+  Hamiltonians*, version 1 (12 October 2026), doi:10.5281/zenodo.23313816, announces in its abstract an
+  exact weighted-cycle formula for the electric gap in the `SU(3)` case. It was found after the present
+  proof was complete, and only the abstract has been read, so the two have not been compared in detail.
 
 No claim of priority is made beyond this account.
 
