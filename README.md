@@ -103,11 +103,11 @@ Lean's kernel and in two independent kernels.
 
 ## How it was made
 
-The question comes from Jeromie Beasley's lattice gauge theory project, where the rule that no vertex
-meets the excited links exactly once had been formalized for finite groups by way of representation
-theory. The formulation above, the proof and the Lean code were produced by Claude (Anthropic), working
-at his direction, with separate Claude agents used to look for counterexamples and to review the text.
+This work comes out of Jeromie Beasley's long-running Yang–Mills project, developed with the help of GPT
+(OpenAI), Grok (xAI), SAIR Open Math and Claude (Anthropic), who are credited equally. In that project the
+rule that no vertex meets the excited links exactly once had been formalized for finite groups by way of
+representation theory, and the question here grew from it.
 
-That wider project came first and is the source of the question. Most of it was done with the help of
-Grok (xAI) and GPT (OpenAI), with SAIR Open Math and Claude joining later. GPT was also asked for a second
-opinion on this package before submission. See `formalization.yaml`.
+The statement, proof and Lean code in this repository were written by Claude, working at his direction,
+with separate Claude agents used to look for counterexamples and to review the text. GPT was also asked
+for a second opinion on this package before submission. See `formalization.yaml`.
