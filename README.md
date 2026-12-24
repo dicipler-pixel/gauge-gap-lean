@@ -103,4 +103,5 @@ The question comes from Jeromie Beasley's lattice gauge theory project, where th
 meets the excited links exactly once had been formalized for finite groups by way of representation
 theory. The formulation above, the proof and the Lean code were produced by Claude (Anthropic), working
 at his direction, with separate Claude agents used to look for counterexamples and to review the text.
-See `formalization.yaml`.
+The wider project was also built with GPT (OpenAI), Grok (xAI) and SAIR Open Math, and GPT was asked for
+a second opinion on this package before submission. See `formalization.yaml`.
